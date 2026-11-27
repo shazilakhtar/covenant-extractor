@@ -1,0 +1,25 @@
+id,ticker,condition,run,model,status,error,pred_level,pred_section,correct,section_in_retrieved,tokens_in
+4,MAT,normal,1,gemini-3.5-flash-lite,ok,,3.75,7.05(b),False,True,4760
+4,MAT,normal,2,gemini-3.5-flash-lite,ok,,3.75,7.05(b),False,True,4760
+4,MAT,oracle,1,gemini-3.5-flash-lite,ok,,4.0,7.05(b),True,True,5184
+4,MAT,oracle,2,gemini-3.5-flash-lite,ok,,4.0,7.05(b),True,True,5184
+4,MAT,bigger,1,gemini-3.8-flash,ok,,4.0,7.05(b),True,True,10110
+4,MAT,bigger,2,gemini-3.8-flash,ok,,4.0,7.05(b),True,True,10124
+8,CVGI,normal,1,gemini-3.5-flash-lite,ok,,6.5,10.3.1,False,True,18022
+8,CVGI,normal,2,gemini-3.5-flash-lite,ok,,6.5,10.3.1,False,True,8941
+8,CVGI,oracle,1,gemini-3.5-flash-lite,ok,,6.5,10.3.1,False,True,6782
+8,CVGI,oracle,2,gemini-3.5-flash-lite,ok,,6.5,10.3.1,False,True,6782
+8,CVGI,bigger,1,gemini-3.8-flash,ok,,6.5,10.3.1,False,True,28669
+8,CVGI,bigger,2,gemini-3.8-flash,ok,,6.5,10.3.1,False,True,44075
+12,AMN,normal,1,gemini-3.5-flash-lite,ok,,4.5,8.18(a),False,True,12007
+12,AMN,normal,2,gemini-3.5-flash-lite,ok,,5.5,8.18(a),False,True,12007
+12,AMN,oracle,1,gemini-3.5-flash-lite,ok,,4.5,8.18(a),False,True,5193
+12,AMN,oracle,2,gemini-3.5-flash-lite,ok,,4.5,8.18(a),False,True,5193
+12,AMN,bigger,1,gemini-3.8-flash,api_error,"Gemini call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",,,False,True,0
+12,AMN,bigger,2,gemini-3.8-flash,api_error,"Gemini call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",,,False,True,5858
+14,SGC,normal,1,gemini-3.5-flash-lite,ok,,4.5,9.14,False,True,18280
+14,SGC,normal,2,gemini-3.5-flash-lite,ok,,4.5,9.14,False,True,18280
+14,SGC,oracle,1,gemini-3.5-flash-lite,ok,,4.8,9.14,True,True,6058
+14,SGC,oracle,2,gemini-3.5-flash-lite,ok,,4.8,9.14,True,True,6058
+14,SGC,bigger,1,gemini-3.8-flash,api_error,"Gemini call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",,,False,True,0
+14,SGC,bigger,2,gemini-3.8-flash,api_error,"Gemini call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",,,False,True,12898

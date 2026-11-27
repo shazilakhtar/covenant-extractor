@@ -1,0 +1,13 @@
+id,ticker,condition,run,model,status,error,pred_level,pred_section,correct,section_in_retrieved,tokens_in
+12,AMN,normal,1,gemini-3.5-flash-lite,ok,,5.5,8.18(a),False,True,5858
+12,AMN,normal,2,gemini-3.5-flash-lite,ok,,5.5,8.18(a),False,True,12007
+12,AMN,oracle,1,gemini-3.5-flash-lite,ok,,4.5,8.18(a),False,True,5193
+12,AMN,oracle,2,gemini-3.5-flash-lite,ok,,4.5,8.18(a),False,True,5193
+12,AMN,bigger,1,gemini-3.8-flash,ok,,5.25,8.18(a),True,True,12602
+12,AMN,bigger,2,gemini-3.8-flash,ok,,5.25,8.18(a),True,True,12875
+14,SGC,normal,1,gemini-3.5-flash-lite,ok,,4.5,9.14,False,True,18280
+14,SGC,normal,2,gemini-3.5-flash-lite,ok,,4.5,9.14,False,True,18280
+14,SGC,oracle,1,gemini-3.5-flash-lite,ok,,4.8,9.14,True,True,6058
+14,SGC,oracle,2,gemini-3.5-flash-lite,ok,,4.8,9.14,True,True,6058
+14,SGC,bigger,1,gemini-3.8-flash,ok,,4.8,9.14,True,True,19950
+14,SGC,bigger,2,gemini-3.8-flash,ok,,4.8,9.14,True,True,27769
