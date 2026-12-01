@@ -6,6 +6,8 @@
 #   py eval/run_eval.py --prompt v1              same with prompt v1 (the before/after)
 #   py eval/run_eval.py --prompt v3              prompt v3 (few-shot example; amendments)
 #   py eval/run_eval.py --prompt v2 --only 4,5   just rows 4 and 5 (to test the script cheaply)
+#   py eval/run_eval.py --prompt v3 --model gemini-3.8-flash   same app, a different model
+#   py eval/run_eval.py --prompt v3 --test-set eval/heldout_set.csv   a held-out set
 #   py eval/run_eval.py --prepare                download + embed the agreements only (no Gemini
 #                                                extraction), so later runs cost only Gemini calls
 #
@@ -123,19 +125,26 @@ def main():
     ap.add_argument("--runs", type=int, default=2, help="runs per agreement (consistency check)")
     ap.add_argument("--only", default="", help="comma-separated row ids, e.g. 4,5")
     ap.add_argument("--prepare", action="store_true", help="download + embed only")
+    ap.add_argument("--model", default="", help="override the Gemini model, e.g. gemini-3.8-flash")
+    ap.add_argument("--test-set", default=TEST_SET, help="a different test-set CSV (e.g. a held-out set)")
     args = ap.parse_args()
+
+    import extractor
+    if args.model:                      # same code path as the app, only the model name changes
+        extractor.GEN_MODEL = args.model
+    model = extractor.GEN_MODEL
 
     import prompts
     prompt = {"v1": prompts.EXTRACT_PROMPT_V1, "v2": prompts.EXTRACT_PROMPT_V2,
               "v3": prompts.EXTRACT_PROMPT_V3}[args.prompt]
     version = "extract-" + args.prompt
 
-    rows = list(csv.DictReader(open(TEST_SET, encoding="utf-8")))
+    rows = list(csv.DictReader(open(args.test_set, encoding="utf-8")))
     rows = [r for r in rows if r["expected_found"].strip()]          # coded rows only
     if args.only:
         wanted = {x.strip() for x in args.only.split(",")}
         rows = [r for r in rows if r["id"] in wanted]
-    print(f"{len(rows)} coded rows, prompt {version}, {args.runs} run(s) each\n")
+    print(f"{len(rows)} coded rows, prompt {version}, model {model}, {args.runs} run(s) each\n")
 
     os.makedirs(CACHE, exist_ok=True)
     records = []
@@ -194,7 +203,7 @@ def main():
     avg_req = sum(r["requests"] for r in calls) / len(calls) if calls else 0
 
     print("\n========== RESULT ==========")
-    print(f"Prompt {version} | model from secrets | {n} agreements")
+    print(f"Prompt {version} | model {model} | {n} agreements")
     print(f"METRIC (run 1): {sum(r['correct'] for r in first)}/{n} correct = {acc:.0%}")
     if cons is not None:
         print(f"Same answer on both runs: {cons:.0%}")
@@ -205,7 +214,9 @@ def main():
         print(f"Seconds per agreement (model call, agreement already cached): median {secs[len(secs)//2]:.1f}, max {secs[-1]:.1f}")
 
     stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-    path = os.path.join(HERE, f"results_{version}_{stamp}.csv")
+    tag = "" if not args.model else "_" + args.model
+    tag += "" if args.test_set == TEST_SET else "_" + os.path.splitext(os.path.basename(args.test_set))[0]
+    path = os.path.join(HERE, f"results_{version}{tag}_{stamp}.csv")
     with open(path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(records[0].keys()) + (["consistent"] if "consistent" not in records[0] else []))
         w.writeheader()
